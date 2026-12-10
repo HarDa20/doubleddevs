@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleDdevs</title>
+<meta name="claude:search" content="Sitio web de DoubleDdevs, estudio de desarrollo de software. Presenta servicios de páginas web, software a la medida, apps móviles y automatización con BI, y un cotizador interactivo que arma la solicitud y la envía por WhatsApp. Estética nocturna de ciudad tecnológica en azul marino, cian y violeta. Landing page de agencia digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: seguro, cercano, técnico sin jerga; un estudio joven de Bogotá que construye en serio.
+   IDEA: la ciudad de noche donde se programa: pantallas encendidas, circuitos, luz cian y violeta del logo.
+   PICTURE: el banner de marca a sangre en el hero; el cotizador vivo es la pieza central.
+   COLOUR and TYPE: noche #0a0f24 domina, cian #22d3ee soporte, violeta #8b5cf6 acento. Outfit en todo.
+   LAYOUT: hero a pantalla completa, bandas de ancho total, cotizador en dos columnas que apilan en móvil. */
+:root{color-scheme:dark;--bg:#0a0f24;--bg2:#0f1633;--card:#131b3d;--line:#24305e;--ink:#eef2ff;--mute:#a5b0d6;--cy:#22d3ee;--vi:#8b5cf6;--grad:linear-gradient(120deg,#22d3ee,#6d7cf7 55%,#8b5cf6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Outfit,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--grad);color:#06102a;box-shadow:0 8px 30px -8px #22d3ee88}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px #8b5cf6aa}
+.btn.g{background:#ffffff10;color:var(--ink);border:1px solid #ffffff2a}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.tile:focus-within,.chip:focus-within{outline:3px solid var(--cy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.on{background:#0a0f24e6;backdrop-filter:blur(12px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:500}.links a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="assets/logo.jpg" alt="Logo DoubleDdevs">DoubleDdevs</a>
+  <nav class="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#cotizar">Cotizar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn p" href="#cotizar">Cotiza gratis</a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-items:end;padding:120px max(5vw,18px) clamp(40px,6vw,80px);isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:url(assets/banner.jpg) 30% 40%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a0f2499 0%,#0a0f2433 35%,#0a0f24d9 72%,var(--bg) 100%),linear-gradient(90deg,#0a0f24cc,transparent 70%)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;max-width:15ch;letter-spacing:-.02em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#d3dbf7;max-width:54ch;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+.facts div{display:flex;align-items:center;gap:8px}.facts i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+</style>
+<section class="hero" id="inicio">
+  <div class="bg" role="img" aria-label="Dos desarrolladores programando frente a la ciudad al atardecer"></div>
+  <div class="wrap" style="width:100%">
+    <h1>Construimos el <span>mundo digital</span> de tu negocio</h1>
+    <p>Páginas web, software a la medida, apps móviles y automatización con datos. Cuéntanos tu idea en dos minutos y te respondemos por WhatsApp con una propuesta hecha para ti.</p>
+    <div class="cta"><a class="btn p" href="#cotizar">Cotizar mi proyecto</a><a class="btn g" href="#servicios">Ver servicios</a></div>
+    <div class="facts"><div><i></i><b>Bogotá</b>&nbsp;y todo Colombia</div><div><i></i>Cotización&nbsp;<b>sin costo</b></div><div><i></i>Precio&nbsp;<b>según tu proyecto</b></div></div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px;margin-top:44px}
+.sv{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px 26px;overflow:hidden;transition:transform .25s,border-color .25s}
+.sv:hover{transform:translateY(-4px);border-color:#3b4a8a}
+.sv::before{content:"";position:absolute;inset:-40% 30% auto -30%;height:180px;background:radial-gradient(closest-side,#22d3ee22,transparent);pointer-events:none}
+.sv svg{width:52px;height:52px;margin-bottom:18px}
+.sv h3{font-size:22px;font-weight:600;margin-bottom:10px}
+.sv p{color:var(--mute);margin:0 0 16px}
+.sv ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:15px}
+.sv li{display:flex;gap:10px}.sv li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:2px;background:var(--cy);transform:rotate(45deg)}
+.sv a{display:inline-block;margin-top:20px;color:var(--cy);font-weight:600;text-decoration:none}
+</style>
+<section class="band" id="servicios"><div class="wrap">
+  <h2>Lo que construimos</h2>
+  <p class="lead">Un solo equipo para todo el camino digital: desde la página donde te encuentran tus clientes hasta los sistemas y datos con los que operas.</p>
+  <div class="svc" id="svcGrid"></div>
+</div></section>
+
+<style>
+.proc{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:44px;counter-reset:s}
+.st{position:relative;padding-top:64px}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--grad);color:#06102a;font-weight:800;font-size:20px}
+.st::after{content:"";position:absolute;top:24px;left:60px;right:-14px;height:2px;background:linear-gradient(90deg,#22d3ee66,transparent)}
+.st:last-child::after{display:none}
+.st h3{font-size:20px;font-weight:600;margin-bottom:8px}.st p{color:var(--mute);margin:0}
+</style>
+<section class="band proc" id="proceso"><div class="wrap">
+  <h2>Así trabajamos contigo</h2>
+  <p class="lead">Sin letra pequeña. Sabes en qué va tu proyecto en cada momento.</p>
+  <div class="steps">
+    <div class="st"><h3>Nos cuentas tu idea</h3><p>Usas el cotizador o nos escribes por WhatsApp. Te hacemos las preguntas justas, sin tecnicismos.</p></div>
+    <div class="st"><h3>Propuesta a tu medida</h3><p>Te enviamos alcance, tiempos y precio según lo que de verdad necesitas, no un paquete genérico.</p></div>
+    <div class="st"><h3>Construimos por etapas</h3><p>Ves avances reales durante el desarrollo y opinas antes de cerrar cada parte.</p></div>
+    <div class="st"><h3>Entrega y acompañamiento</h3><p>Lo publicamos, te enseñamos a usarlo y seguimos disponibles para soporte y mejoras.</p></div>
+  </div>
+</div></section>
+
+<style>
+.q{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+@media(max-width:900px){.q{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:30px}
+.fs h3{font-size:19px;font-weight:600;margin-bottom:4px;display:flex;gap:10px;align-items:baseline}
+.fs h3 small{font-size:14px;color:var(--cy);font-weight:600}
+.fs .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:440px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile,.chip{position:relative;cursor:pointer}
+.tile input,.chip input{position:absolute;opacity:0;pointer-events:none}
+.tile span{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:#0c1330;font-weight:600;transition:.2s}
+.tile svg{width:30px;height:30px;flex:none}
+.tile input:checked+span{border-color:var(--cy);background:linear-gradient(135deg,#22d3ee1f,#8b5cf61f);box-shadow:0 0 0 1px var(--cy) inset}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#0c1330;font-size:15px;transition:.2s}
+.chip input:checked+span{border-color:var(--vi);background:#8b5cf62a;color:#fff}
+.chip input:checked+span::before{content:"✓";margin-right:8px;color:var(--cy);font-weight:700}
+.grp+.grp{margin-top:16px}.grp b{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-bottom:8px}
+.empty{color:var(--mute);font-size:15px;padding:16px;border:1.5px dashed var(--line);border-radius:14px;margin:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}}
+.fields label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fields .full{grid-column:1/-1}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:16px Outfit,sans-serif;color:var(--ink);background:#0c1330;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#6b77a6}
+.req{color:var(--cy)}
+.sum{position:sticky;top:90px;background:linear-gradient(160deg,#16204a,#121a3c);border:1px solid #2f3d78;border-radius:24px;padding:clamp(20px,3vw,30px);overflow:hidden}
+@media(max-width:900px){.sum{position:static}}
+.sum::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,#8b5cf640,transparent)}
+.sum h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.meter{height:8px;border-radius:9px;background:#0a0f24;margin:16px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+.mlbl{font-size:14px;color:var(--mute)}
+.msg{white-space:pre-wrap;background:#0a0f24;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0;font-size:14px;line-height:1.55;max-height:340px;overflow:auto;color:#d7def8}
+.acts{display:grid;gap:10px}
+.acts .btn{width:100%}
+.wa{background:#25d366;color:#06240f;box-shadow:0 8px 28px -10px #25d366}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.miss{font-size:14px;color:#fca5a5;margin:0 0 10px;min-height:1em}
+.reset{background:none;border:0;color:var(--mute);font:500 14px Outfit;cursor:pointer;text-decoration:underline;min-height:44px}
+</style>
+<section class="band" id="cotizar"><div class="wrap">
+  <h2>Cotiza tu proyecto</h2>
+  <p class="lead">Marca lo que necesitas y te armamos el mensaje listo. Al final se abre WhatsApp con tu solicitud y te respondemos con una propuesta y precio a la medida.</p>
+  <div class="q">
+    <form class="form" id="qf" novalidate>
+      <div class="fs"><h3><small>1</small>¿Qué necesitas?</h3><p class="hint">Puedes elegir varios.</p><div class="tiles" id="svcPick"></div></div>
+      <div class="fs"><h3><small>2</small>¿Qué debe tener?</h3><p class="hint">Opcional: si no sabes, déjalo así y lo definimos juntos.</p><div id="feat"></div></div>
+      <div class="fs"><h3><small>3</small>¿En qué punto estás?</h3><p class="hint">&nbsp;</p><div class="chips" id="stage"></div></div>
+      <div class="fs"><h3><small>4</small>¿Para cuándo lo necesitas?</h3><p class="hint">&nbsp;</p><div class="chips" id="time"></div></div>
+      <div class="fs"><h3><small>5</small>Tus datos</h3><p class="hint">Solo para darte una respuesta personalizada.</p>
+        <div class="fields">
+          <label><span>Nombre <span class="req">*</span></span><input type="text" id="fName" autocomplete="name" placeholder="Tu nombre"></label>
+          <label>Empresa o emprendimiento<input type="text" id="fBiz" autocomplete="organization" placeholder="Opcional"></label>
+          <label>Ciudad<input type="text" id="fCity" placeholder="Ej: Bogotá"></label>
+          <label>Correo<input type="email" id="fMail" autocomplete="email" placeholder="Opcional"></label>
+          <label class="full">Cuéntanos tu idea<textarea id="fIdea" placeholder="Ej: tengo una panadería y quiero que mis clientes hagan pedidos desde el celular y yo los vea en un panel."></textarea></label>
+        </div></div>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>Tu solicitud</h3>
+      <div class="meter"><i id="mBar"></i></div><div class="mlbl" id="mTxt">Empieza eligiendo un servicio</div>
+      <div class="msg" id="msg"></div>
+      <p class="miss" id="miss"></p>
+      <div class="acts">
+        <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Enviar por WhatsApp</a>
+        <button class="btn g" id="cpBtn" type="button">Copiar mensaje</button>
+        <button class="reset" id="rsBtn" type="button">Empezar de nuevo</button>
+      </div>
+      <p class="note">Se envía a DoubleDdevs al +57 318 145 6927. Si WhatsApp no abre, copia el mensaje y escríbenos al número o a doubleddevs2@gmail.com.</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:40px}
+.why div{padding:24px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.why h3{font-size:19px;font-weight:600;margin-bottom:8px}.why p{margin:0;color:var(--mute)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Por qué DoubleDdevs</h2>
+  <div class="why">
+    <div><h3>Hecho a tu medida</h3><p>Nada de plantillas genéricas: diseñamos según tu negocio, tus clientes y tu presupuesto.</p></div>
+    <div><h3>Trato directo</h3><p>Hablas con quienes programan tu proyecto. Respuestas claras y rápidas por WhatsApp.</p></div>
+    <div><h3>Tecnología actual</h3><p>Sitios rápidos y adaptados al celular, sistemas con bases de datos sólidas y tableros con tus datos.</p></div>
+    <div><h3>Crecemos contigo</h3><p>Empezamos por lo esencial y sumamos funciones cuando tu negocio lo pida.</p></div>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:860px;margin-top:34px;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--cy);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mute);margin:0 0 18px}
+</style>
+<section class="band proc" id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Cuánto cuesta una página web o un software?</summary><p>Depende de lo que necesites: cantidad de secciones, funciones, integraciones y tiempos. Por eso cotizamos cada proyecto a la medida. Llena el cotizador y te enviamos el precio exacto, sin compromiso.</p></details>
+    <details><summary>¿Cuánto tarda la cotización?</summary><p>Te respondemos por WhatsApp lo antes posible. Si hace falta, agendamos una llamada corta para entender bien tu idea.</p></details>
+    <details><summary>No sé nada de tecnología, ¿igual me pueden ayudar?</summary><p>Claro. Cuéntanos qué quieres lograr en tu negocio y nosotros te proponemos la solución técnica en palabras sencillas.</p></details>
+    <details><summary>¿Trabajan solo en Bogotá?</summary><p>Estamos en Bogotá, pero trabajamos de forma remota con clientes de cualquier ciudad de Colombia.</p></details>
+    <details><summary>¿Qué pasa después de la entrega?</summary><p>Te explicamos cómo usar lo que construimos y seguimos disponibles para soporte, ajustes y nuevas funciones cuando las necesites.</p></details>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;background:linear-gradient(120deg,#122150,#1c1545);border:1px solid #33408a;border-radius:28px;padding:clamp(24px,4vw,52px);position:relative;overflow:hidden}
+@media(max-width:800px){.ct{grid-template-columns:minmax(0,1fr)}}
+.ct img{width:min(260px,70%);justify-self:center;border-radius:50%;box-shadow:0 0 80px -10px #22d3ee66}
+.cl{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.cl a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.cl svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:#ffffff12;color:var(--cy)}
+footer{padding:28px max(5vw,18px) 96px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;color:#06240f;display:grid;place-items:center;box-shadow:0 10px 30px -6px #000a;animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #25d36677,0 10px 30px -6px #000a}60%{box-shadow:0 0 0 14px #25d36600,0 10px 30px -6px #000a}}
+</style>
+<section class="band" id="contacto"><div class="wrap">
+  <div class="ct">
+    <div>
+      <h2>Hablemos de tu proyecto</h2>
+      <p class="lead" style="color:#c9d2f2">Escríbenos directo o usa el cotizador. Te asesoramos sin costo.</p>
+      <ul class="cl">
+        <li><a href="https://wa.me/573181456927?text=Hola%20DoubleDdevs%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp +57 318 145 6927</a></li>
+        <li><a href="mailto:doubleddevs2@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>doubleddevs2@gmail.com</a></li>
+        <li><a href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bogotá, Colombia</a></li>
+      </ul>
+    </div>
+    <img src="assets/logo.jpg" alt="Logo DoubleDdevs">
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> DoubleDdevs · Building digital worlds</span><span>Bogotá, Colombia</span></div></footer>
+<a class="fab" href="https://wa.me/573181456927?text=Hola%20DoubleDdevs%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+
+<script>
+{
+const WA='573181456927';
+const ic={
+ web:'<svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="5" y="8" width="38" height="30" rx="5" stroke="url(#g1)"/><path d="M5 16h38M11 12h1M16 12h1M15 25l-4 4 4 4M33 25l4 4-4 4M26 23l-4 12" stroke="url(#g1)"/></svg>',
+ sw:'<svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><ellipse cx="24" cy="11" rx="15" ry="5" stroke="url(#g2)"/><path d="M9 11v13c0 2.8 6.7 5 15 5s15-2.2 15-5V11M9 24v13c0 2.8 6.7 5 15 5s15-2.2 15-5V24" stroke="url(#g2)"/></svg>',
+ app:'<svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect x="13" y="4" width="22" height="40" rx="5" stroke="url(#g3)"/><path d="M21 9h6M22 38h4M18 18h12M18 24h8M18 30h10" stroke="url(#g3)"/></svg>',
+ bi:'<svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M6 42h36M11 36V24M20 36V16M29 36V22M38 36V8" stroke="url(#g4)"/><path d="M8 18l11-8 9 6 12-10" stroke="url(#g4)"/></svg>'
+};
+const S=[
+ {id:'web',n:'Páginas web',d:'Tu negocio visible en internet, rápido y perfecto en el celular.',l:['Landing pages y sitios corporativos','Tiendas online con pagos','Posicionamiento en Google (SEO)'],
+  f:['Landing page','Sitio corporativo','Tienda online','Catálogo de productos','Pasarela de pagos','Blog','Formulario de contacto','Botón de WhatsApp','SEO básico','Dominio y hosting','Varios idiomas']},
+ {id:'sw',n:'Software a la medida',d:'Sistemas que se ajustan a cómo trabaja tu empresa, no al revés.',l:['Inventarios, ventas y facturación','Gestión de clientes (CRM)','Paneles administrativos con roles'],
+  f:['Inventario','Ventas y facturación','Gestión de clientes (CRM)','Usuarios y roles','Panel administrativo','Reportes','Agendamiento / citas','Integración con otros sistemas','Migración de datos']},
+ {id:'app',n:'Apps móviles',d:'Lleva tu servicio al bolsillo de tus clientes.',l:['Android e iOS','Notificaciones y pagos en la app','Conectada a tu web o sistema'],
+  f:['Android','iOS','Registro e inicio de sesión','Notificaciones push','Pagos en la app','Geolocalización / mapas','Chat','Conexión con web o panel']},
+ {id:'bi',n:'Automatización y BI',d:'Convierte tus datos en decisiones y deja de hacer tareas repetitivas.',l:['Dashboards e indicadores (KPI)','ETL e integración de datos','Automatización de procesos'],
+  f:['Dashboards / tableros','ETL e integración de datos','Reportes automáticos','Data warehouse','Limpieza de datos','Automatización de tareas','Bots y flujos de trabajo']}
+];
+const STG=['Solo tengo la idea','Tengo diseño o referencias','Ya existe y quiero mejorarlo'];
+const TM=['Lo antes posible','En 1 a 3 meses','Sin afán, fecha flexible'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+$('svcGrid').innerHTML=S.map(s=>`<article class="sv">${ic[s.id]}<h3>${s.n}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#cotizar" data-pick="${s.id}">Cotizar ${s.n.toLowerCase()} →</a></article>`).join('');
+$('svcPick').innerHTML=S.map(s=>`<label class="tile"><input type="checkbox" name="svc" value="${s.id}"><span>${ic[s.id]}${s.n}</span></label>`).join('');
+const chips=(arr,name,type)=>arr.map(v=>`<label class="chip"><input type="${type}" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
+$('stage').innerHTML=chips(STG,'stg','radio');
+$('time').innerHTML=chips(TM,'tm','radio');
+
+let st={svc:[],feat:{},stg:'',tm:'',name:'',biz:'',city:'',mail:'',idea:''};
+const KEY='ddd-cotizador';
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)st=Object.assign(st,o)}catch(e){}
+
+function drawFeat(){
+  const sel=S.filter(s=>st.svc.includes(s.id));
+  $('feat').innerHTML=sel.length?sel.map(s=>`<div class="grp"><b>${s.n}</b><div class="chips">${s.f.map(v=>`<label class="chip"><input type="checkbox" data-svc="${s.id}" value="${esc(v)}" ${(st.feat[s.id]||[]).includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div></div>`).join(''):'<p class="empty">Elige al menos un servicio arriba y aquí verás las opciones.</p>';
+}
+function syncInputs(){
+  document.querySelectorAll('input[name=svc]').forEach(i=>i.checked=st.svc.includes(i.value));
+  document.querySelectorAll('input[name=stg]').forEach(i=>i.checked=i.value===st.stg);
+  document.querySelectorAll('input[name=tm]').forEach(i=>i.checked=i.value===st.tm);
+  [['fName','name'],['fBiz','biz'],['fCity','city'],['fMail','mail'],['fIdea','idea']].forEach(([a,b])=>$(a).value=st[b]);
+  drawFeat();
+}
+function build(){
+  const sel=S.filter(s=>st.svc.includes(s.id));
+  let m='¡Hola DoubleDdevs! 👋 Quiero cotizar un proyecto.\n';
+  m+=`\n*Nombre:* ${st.name||'—'}`;
+  if(st.biz)m+=`\n*Empresa:* ${st.biz}`;
+  if(st.city)m+=`\n*Ciudad:* ${st.city}`;
+  if(st.mail)m+=`\n*Correo:* ${st.mail}`;
+  m+=`\n\n*Servicios:* ${sel.length?sel.map(s=>s.n).join(', '):'—'}`;
+  sel.forEach(s=>{const f=st.feat[s.id]||[];if(f.length)m+=`\n• ${s.n}: ${f.join(', ')}`});
+  if(st.stg)m+=`\n\n*Etapa:* ${st.stg}`;
+  if(st.tm)m+=`\n*Tiempo:* ${st.tm}`;
+  if(st.idea.trim())m+=`\n\n*Mi idea:*\n${st.idea.trim()}`;
+  return m;
+}
+function render(){
+  const m=build();
+  $('msg').textContent=m;
+  let p=0;if(st.svc.length)p+=30;if(Object.values(st.feat).some(a=>a.length))p+=15;if(st.stg)p+=10;if(st.tm)p+=10;if(st.name.trim())p+=20;if(st.idea.trim())p+=15;
+  $('mBar').style.width=p+'%';
+  $('mTxt').textContent=p>=100?'¡Solicitud completa! Lista para enviar':p>=50?'Vas muy bien · '+p+'% completo':p?'Sigue así · '+p+'% completo':'Empieza eligiendo un servicio';
+  const miss=[];if(!st.svc.length)miss.push('elige un servicio');if(!st.name.trim())miss.push('escribe tu nombre');
+  $('miss').textContent=miss.length?'Para enviar: '+miss.join(' y ')+'.':'';
+  const w=$('waBtn');
+  w.setAttribute('aria-disabled',miss.length?'true':'false');
+  w.href=miss.length?'#':`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+}
+$('qf').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='svc'){st.svc=[...document.querySelectorAll('input[name=svc]:checked')].map(i=>i.value);drawFeat()}
+  else if(t.dataset.svc){st.feat[t.dataset.svc]=[...document.querySelectorAll(`input[data-svc="${t.dataset.svc}"]:checked`)].map(i=>i.value)}
+  else if(t.name==='stg')st.stg=t.value;
+  else if(t.name==='tm')st.tm=t.value;
+  render();
+});
+$('qf').addEventListener('input',e=>{
+  const map={fName:'name',fBiz:'biz',fCity:'city',fMail:'mail',fIdea:'idea'};
+  if(map[e.target.id]){st[map[e.target.id]]=e.target.value;render()}
+});
+$('qf').addEventListener('submit',e=>e.preventDefault());
+$('waBtn').addEventListener('click',e=>{if($('waBtn').getAttribute('aria-disabled')==='true')e.preventDefault()});
+$('cpBtn').addEventListener('click',async()=>{
+  const b=$('cpBtn');
+  try{await navigator.clipboard.writeText(build());b.textContent='¡Copiado!'}catch(err){b.textContent='No se pudo copiar: selecciona el texto'}
+  setTimeout(()=>b.textContent='Copiar mensaje',2200);
+});
+$('rsBtn').addEventListener('click',()=>{st={svc:[],feat:{},stg:'',tm:'',name:'',biz:'',city:'',mail:'',idea:''};syncInputs();render()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-pick]');if(!a)return;
+  const id=a.dataset.pick;if(!st.svc.includes(id)){st.svc.push(id);syncInputs();render()}
+});
+const nav=$('nav');const onS=()=>nav.classList.toggle('on',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+$('yr').textContent=new Date().getFullYear();
+syncInputs();render();
+}
+</script>
+</body>
+</html>
